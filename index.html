@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#d6d3ca">
+<meta name="color-scheme" content="only light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="bookmark">
+<title>bookmark</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=825823c-1797339830">
+</head>
+<body>
+<header class="head">
+  <div class="head-row">
+    <div class="labels">
+      <span id="where" class="label"></span>
+      <span id="inbox" class="label"></span>
+      <span id="status" class="label"></span>
+    </div>
+    <div class="keys">
+      <button id="addKey" class="key" hidden>ADD</button>
+      <button id="settings" class="key" hidden>SETTING</button>
+      <button id="back" class="key" hidden>BACK</button>
+    </div>
+  </div>
+  <h1 class="title"><span>bookmark</span></h1>
+</header>
+
+<main id="list" class="list" hidden>
+  <div class="filters">
+    <label><span class="label">(search)</span><input id="q" type="search" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
+    <div id="chips" class="chips"></div>
+  </div>
+  <div id="grid" class="grid"></div>
+</main>
+
+<main id="item" class="item" hidden>
+  <article id="detail" class="detail"></article>
+</main>
+
+<main id="add" class="add" hidden>
+  <form id="addForm">
+    <label><span class="label">(url)</span><input id="url" type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
+    <div id="shared" class="shared" hidden></div>
+    <label><span class="label">(memo)</span><textarea id="memo" rows="2"></textarea></label>
+    <label><span class="label">(tags)</span><input id="tags" type="text" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
+    <div class="submit"><button id="save" class="key" type="submit">SAVE</button><span id="pending" class="label"></span></div>
+  </form>
+</main>
+
+<main id="setup" class="setup" hidden>
+  <form id="setupForm">
+    <label><span class="label">(token)</span><input id="token" type="password" autocomplete="off" required></label>
+    <label><span class="label">(repository)</span><input id="repo" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" required></label>
+    <div class="submit"><button class="key" type="submit">OK</button><span id="setupStatus" class="label"></span></div>
+    <a id="bookmarklet" class="key link" href="#">+ bookmark</a>
+  </form>
+</main>
+
+<div id="zoom" class="zoom" hidden><img id="zoomImg" alt=""></div>
+
+<script src="app.js?v=825823c-1797339830"></script>
+</body>
+</html>
