@@ -117,7 +117,6 @@ function route() {
   for (const v of VIEWS) $(v).hidden = v !== view;
   $('settings').hidden = $('addKey').hidden = view !== 'list';
   $('back').hidden = view === 'list' || !config();
-  $('where').textContent = config()?.repo.split('/')[1] || '';
   if (view === 'setup') return showSetup();
   if (view === 'add') { takeShared(); showPending(); return; }
   if (view === 'item') return showItem(decodeURIComponent(hash.slice('/item/'.length)));
